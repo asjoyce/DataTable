@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { DataTable } from 'primereact/datatable'
 import { Column } from 'primereact/column'
 import { useArtworks } from '../hooks/useArtWorks.ts'
@@ -8,7 +8,7 @@ import type { Artwork } from '../types'
 
 export default function ArtTable() {
   const pageSize = 10
-  const { data, loading, error, totalRecords, page, fetchPage, rows } = useArtworks(pageSize)
+  const { data, loading, error, totalRecords, fetchPage, rows } = useArtworks(pageSize)
   const selection = useSelectionManager()
   const [currentPage, setCurrentPage] = useState(1)
   useEffect(() => { fetchPage(1) }, [fetchPage])
@@ -57,6 +57,7 @@ export default function ArtTable() {
         dataKey="id"
         selection={selectedRowsOnPage}
         onSelectionChange={onSelectionChange}
+        selectionMode="multiple"  
       >
         <Column selectionMode="multiple" headerStyle={{ width: '3rem' }}></Column>
         <Column field="title" header="Title" />
